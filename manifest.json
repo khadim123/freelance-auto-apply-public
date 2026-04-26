@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Freelance Auto-Apply Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered assistant to automatically apply to freelance projects on Upwork, Freelancer, and Guru",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "clipboardWrite",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.upwork.com/*",
+    "https://www.freelancer.com/*",
+    "https://www.guru.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://openrouter.ai/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.upwork.com/*",
+        "https://www.freelancer.com/*",
+        "https://www.guru.com/*"
+      ],
+      "js": ["config.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["applications.html", "generate-proposal.html", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

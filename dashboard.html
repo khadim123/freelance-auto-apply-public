@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Apply | Premium Dashboard</title>
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #14a800;
+            --warning: #ffc107;
+            --danger: #f44336;
+            --dark: #1a1a2e;
+            --light: #f4f7fe;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-info .label {
+            font-size: 13px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .stat-info .value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Live Feed Styles */
+        #liveFeed {
+            height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .feed-item {
+            padding: 20px;
+            border-radius: 16px;
+            background: #f9fbff;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary);
+            animation: slideInLeft 0.5s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .feed-item:hover {
+            transform: scale(1.01);
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feed-item.success {
+            border-left-color: var(--success);
+        }
+
+        .feed-item.warning {
+            border-left-color: var(--warning);
+        }
+
+        .feed-item.danger {
+            border-left-color: var(--danger);
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .feed-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        .feed-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .feed-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .feed-badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-primary {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-warning {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        /* Right Panel (Settings Preview) */
+        .active-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .filter-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+            font-size: 14px;
+        }
+
+        .filter-label {
+            color: #888;
+        }
+
+        .filter-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .pulse {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 0 0 rgba(20, 168, 0, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(20, 168, 0, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(20, 168, 0, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(20, 168, 0, 0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccc;
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--success);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <div class="logo-text">
+                    <h1>Auto-Apply Premium</h1>
+                    <p>The Ultimate Freelance Bidding Bot</p>
+                </div>
+            </div>
+            <div class="live-status">
+                <span class="pulse"></span>
+                LIVE MONITORING ACTIVE
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <div class="label">Bids Today</div>
+                    <div class="value" id="statsBids">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <div class="label">Jobs Scanned</div>
+                    <div class="value" id="statsScanned">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <div class="label">Avg Score</div>
+                    <div class="value" id="statsScore">0%</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <div class="label">Efficiency</div>
+                    <div class="value" id="statsEfficiency">High</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🚀 Activity Feed</h2>
+                    <div class="feed-meta">Showing real-time events</div>
+                </div>
+                <div id="liveFeed">
+                    <div class="feed-item">
+                        <div class="feed-header">
+                            <span class="feed-title">System Initialized</span>
+                            <span class="feed-time">Just now</span>
+                        </div>
+                        <p style="font-size: 14px; color: #555;">Waiting for new projects to appear in your Open Tabs...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">⚙️ Active Bot Config</h2>
+                </div>
+                <div class="active-filters" id="configPreview">
+                    <div class="filter-item">
+                        <span class="filter-label">Min Budget</span>
+                        <span class="filter-value">$100</span>
+                    </div>
+                    <div class="filter-item">
+                        <span class="filter-label">Min Score</span>
+                        <span class="filter-value">70%</span>
+                    </div>
+                    <div class="filter-item">
+                        <span class="filter-label">Auto-Submit</span>
+                        <span class="filter-value" id="autoSubmitValue" style="color: var(--danger);">Disabled</span>
+                    </div>
+                    <div class="filter-item">
+                        <span class="filter-label">AI Model</span>
+                        <span class="filter-value">Xiaomi Mimo V2</span>
+                    </div>
+                    <div class="filter-item">
+                        <span class="filter-label">Bidding Strategy</span>
+                        <span class="filter-value">Smart AI</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="font-size: 16px; margin-bottom: 15px;">Target Platforms</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="feed-badge badge-primary">Freelancer.com</span>
+                        <span class="feed-badge badge-primary">Upwork.com</span>
+                        <span class="feed-badge" style="background:#eee; color:#999;">Guru.com</span>
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top: 30px; padding: 20px; background: #fdf2f2; border-radius: 16px; border: 1px solid #fee2e2;">
+                    <h4 style="color: #b91c1c; font-size: 14px; margin-bottom: 8px;">Safety Level: HIGH</h4>
+                    <p style="font-size: 12px; color: #7f1d1d; line-height: 1.5;">Account protection is active.
+                        Anti-detection patterns enabled with 10-30m delays.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

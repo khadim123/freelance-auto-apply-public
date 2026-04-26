@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Auto-Apply Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid #f5f7fa;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e1e8ed;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-group small {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      background: #f7f9fc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .toggle-info {
+      flex: 1;
+    }
+
+    .toggle-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 3px;
+    }
+
+    .toggle-info p {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 28px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #14a800;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #e1e8ed;
+      color: #555;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d8dd;
+    }
+
+    .alert {
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .alert.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .alert.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚙️ Settings</h1>
+      <p>Configure your Auto-Apply Assistant</p>
+    </div>
+
+    <div class="content">
+      <div id="alert" class="alert"></div>
+
+      <!-- Profile Settings -->
+      <div class="section">
+        <div class="section-title">👤 Profile Settings</div>
+        
+        <div class="form-group">
+          <label for="rate">Hourly Rate (USD)</label>
+          <input type="number" id="rate" placeholder="50">
+          <small>Your standard hourly rate</small>
+        </div>
+
+        <div class="form-group">
+          <label for="portfolioLink">Portfolio Link</label>
+          <input type="text" id="portfolioLink" placeholder="https://...">
+          <small>Link to your portfolio or Fiverr profile</small>
+        </div>
+
+        <div class="form-group">
+          <label for="proposalTemplate">Quick Proposal Template (Optional)</label>
+          <textarea id="proposalTemplate" rows="12" placeholder="🔧 Core Technical Skills&#10;&#10;• Next.js Full-Stack Development (App Router, APIs, SSR, ISR)&#10;• AI-Assisted Development for rapid prototyping & automation&#10;• WordPress (Custom themes, WPCode, custom checkout flows)&#10;• Shopify (Store setup, product CSV automation, theme customization)&#10;• JavaScript / TypeScript / Tailwind CSS&#10;• REST APIs & third-party integrations&#10;&#10;🚀 What You Get When Working With Me&#10;&#10;✅ High-performance, SEO-friendly websites&#10;✅ Clean, scalable, and maintainable code&#10;✅ Fast delivery with clear milestones&#10;✅ Smooth communication & regular updates&#10;&#10;I have already Completed projects website:&#10;https://www.atlas-suisse.ch/, https://www.actinessmethode.com/, https://salon-platform-eosin.vercel.app/, https://missingcrew.vercel.app/, https://heco-portal.vercel.app/"></textarea>
+          <small>Use this as your default proposal. Leave empty to use AI-generated proposals. You can use markdown formatting (bullets, links, etc.)</small>
+        </div>
+      </div>
+
+      <!-- AI Settings -->
+      <div class="section">
+        <div class="section-title">🤖 AI Settings</div>
+        
+        <div class="form-group">
+          <label for="minScore">Minimum Score (%)</label>
+          <input type="number" id="minScore" min="0" max="100" placeholder="70">
+          <small>Only apply to jobs scoring this percentage or higher</small>
+        </div>
+      </div>
+
+      <!-- Auto-Fill Settings -->
+      <div class="section">
+        <div class="section-title">✨ Auto-Fill Settings</div>
+        
+        <div class="form-group">
+          <label for="bidStrategy">Bid Strategy</label>
+          <select id="bidStrategy">
+            <option value="smart">Smart (Based on your rate)</option>
+            <option value="middle">Middle of Range</option>
+            <option value="competitive">Competitive (10% below max)</option>
+          </select>
+          <small>How to calculate your bid amount</small>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="defaultDeliveryDays">Default Delivery (Days)</label>
+            <input type="number" id="defaultDeliveryDays" min="1" max="90" placeholder="7">
+            <small>Default project delivery time</small>
+          </div>
+
+          <div class="form-group">
+            <label for="hourlyRateMultiplier">Rate Multiplier</label>
+            <input type="number" id="hourlyRateMultiplier" min="0.5" max="2" step="0.1" placeholder="1.0">
+            <small>Adjust your rate (1.0 = normal, 1.2 = 20% markup)</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bidMargin">Competitive Bid Margin (%)</label>
+          <input type="number" id="bidMargin" min="50" max="100" placeholder="90">
+          <small>For competitive strategy: bid this % of max budget</small>
+        </div>
+
+        <div class="form-group" style="border-top: 2px solid #e1e8ed; padding-top: 20px; margin-top: 20px;">
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" id="autoOpenMatchedJobs" style="margin-right: 10px; width: 20px; height: 20px;">
+            <div>
+              <strong>Auto-Open Matched Jobs</strong>
+              <div style="font-size: 13px; color: #666; margin-top: 4px;">
+                Automatically open high-scoring jobs in new tab and fill proposal
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" id="autoFillOnOpen" style="margin-right: 10px; width: 20px; height: 20px;">
+            <div>
+              <strong>Auto-Fill When Tab Opens</strong>
+              <div style="font-size: 13px; color: #666; margin-top: 4px;">
+                Automatically fill proposal when auto-opened tab loads
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Safety Settings -->
+      <div class="section">
+        <div class="section-title">🛡️ Safety Settings</div>
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="maxPerHour">Max Applications/Hour</label>
+            <input type="number" id="maxPerHour" min="1" max="10" placeholder="2">
+            <small>Hourly limit</small>
+          </div>
+
+          <div class="form-group">
+            <label for="maxPerDay">Max Applications/Day</label>
+            <input type="number" id="maxPerDay" min="1" max="50" placeholder="5">
+            <small>Daily limit</small>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <div class="toggle-info">
+            <h4>Random Delays</h4>
+            <p>Add random delays between processing (anti-detection)</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="randomDelay">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-group">
+          <div class="toggle-info">
+            <h4>Notification Sound</h4>
+            <p>Play sound when good job is found</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="playSoundOnMatch">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Job Detection Settings -->
+      <div class="section">
+        <div class="section-title">🔍 Job Detection & Filtering</div>
+        
+        <div class="form-group">
+          <label for="maxProposals">Max Proposals Filter</label>
+          <input type="number" id="maxProposals" min="0" max="50" placeholder="5">
+          <small>Only apply to jobs with less than this many proposals (0 = no limit)</small>
+        </div>
+
+        <div class="toggle-group">
+          <div class="toggle-info">
+            <h4>Auto-Reload for New Jobs</h4>
+            <p>Automatically reload the page to detect new jobs immediately</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoReloadEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="autoReloadInterval">Auto-Reload Interval (minutes)</label>
+          <input type="number" id="autoReloadInterval" min="1" max="30" placeholder="5">
+          <small>How often to reload the page (minimum 1 minute)</small>
+        </div>
+      </div>
+
+      <!-- Platform Settings -->
+      <div class="section">
+        <div class="section-title">🌐 Platforms</div>
+        
+        <div class="toggle-group">
+          <div class="toggle-info">
+            <h4>Upwork</h4>
+            <p>Enable auto-apply on Upwork</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="platformUpwork">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-group">
+          <div class="toggle-info">
+            <h4>Freelancer</h4>
+            <p>Enable auto-apply on Freelancer</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="platformFreelancer">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-group">
+          <div class="toggle-info">
+            <h4>Guru</h4>
+            <p>Enable auto-apply on Guru</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="platformGuru">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="btn-group">
+        <button id="saveBtn" class="btn btn-primary">💾 Save Settings</button>
+        <button id="resetBtn" class="btn btn-secondary">🔄 Reset to Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
